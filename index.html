@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0}[hidden]{display:none!important}</style></head><body>
+<title>Grammar Block Wheel</title>
+<meta name="claude:search" content="วงล้อสุ่มหัวข้อฝึก speaking และ writing ภาษาอังกฤษ 40 หัวข้อ พร้อมใบ้ tense และตัวจับเวลา สำหรับใช้ในห้องเรียน ธีมเกมบล็อกพิกเซล">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Mitr:wght@300;400;500&display=swap">
+<style>
+/* layout: HUD title, wheel left, quest card right, grass-and-dirt ground. Single look: daytime block world */
+:root{--sky:#7cc4f5;--sky2:#c9ecff;--ink:#1d1b22;--grass:#5cad3a;--grass2:#478c2c;--dirt:#8a5a35;--dirt2:#6e4628;--stone:#c9cbd1;--stone2:#8d9099;--gold:#ffd23f;--lava:#e8552d;--paper:#fff8e3;
+--px:'Pixelify Sans','Mitr',monospace;--body:'Mitr',system-ui,sans-serif}
+body{background:linear-gradient(var(--sky),var(--sky2) 70%);color:var(--ink);font-family:var(--body);font-weight:300;min-height:100vh;position:relative}
+.wrap{max-width:1180px;margin:auto;padding-block:16px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font-family:var(--px);font-size:clamp(30px,6vw,56px);margin:0;text-align:center;color:#fff;text-shadow:4px 4px 0 var(--ink),-2px -2px 0 var(--ink),2px -2px 0 var(--ink),-2px 2px 0 var(--ink)}
+.sub{text-align:center;margin:6px 0 14px;font-weight:400}
+.block{border:4px solid var(--ink);box-shadow:inset 4px 4px 0 #ffffff90,inset -4px -4px 0 #00000038,6px 6px 0 #00000040}
+.bar{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;margin-bottom:16px}
+button,select{font-family:var(--px),var(--body);font-size:17px;border:3px solid var(--ink);background:var(--stone);color:var(--ink);padding:8px 14px;cursor:pointer;box-shadow:inset 3px 3px 0 #ffffff90,inset -3px -3px 0 #00000040}
+button:hover:not(:disabled){filter:brightness(1.08)}button:active:not(:disabled){transform:translateY(2px)}
+button:disabled{opacity:.55;cursor:default}button:focus-visible,select:focus-visible{outline:4px solid #fff;outline-offset:2px}
+button[aria-pressed=true]{background:var(--gold)}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:22px;align-items:start}
+@media(max-width:820px){main{grid-template-columns:minmax(0,1fr)}}
+.wheelbox{display:flex;flex-direction:column;align-items:center;gap:14px;min-width:0}
+.stage{position:relative;width:100%;max-width:520px}
+canvas{width:100%;aspect-ratio:1;display:block;cursor:pointer}
+.pointer{position:absolute;left:50%;top:-6px;width:44px;margin-left:-22px;filter:drop-shadow(3px 3px 0 #0005)}
+#spin{font-size:30px;font-weight:700;background:var(--grass);color:#fff;text-shadow:2px 2px 0 var(--ink);padding:12px 54px}
+#left{font-weight:400}
+.card{background:var(--paper);padding:20px;min-width:0}
+.tags{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.tag{font-family:var(--px);border:3px solid var(--ink);padding:2px 10px;background:#fff}
+.hint{background:var(--gold)}
+#en{font-family:var(--px),var(--body);font-weight:500;font-size:clamp(25px,3.4vw,36px);line-height:1.25;margin:14px 0 6px;text-wrap:balance}
+#th{margin:0 0 14px;font-size:17px;color:#55505f}
+.help{border:3px dashed var(--dirt);padding:10px 14px;margin-top:10px}
+.help b{font-family:var(--px);font-weight:700;display:block}
+.help p{margin:4px 0 0;font-size:17px;line-height:1.6}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+#clock{font-family:var(--px);font-weight:700;font-size:44px;font-variant-numeric:tabular-nums;min-width:110px}
+#clock.end{color:var(--lava)}
+.xp{height:20px;border:3px solid var(--ink);background:#444;margin-top:8px}.xp i{display:block;height:100%;width:100%;background:#8ee04a}
+#stars{font-family:var(--px);font-size:22px}
+details{margin-top:24px;background:var(--stone);padding:12px 16px}
+summary{font-family:var(--px);font-size:20px;cursor:pointer}
+ol{padding-left:2.2em;columns:2 340px;gap:30px}li{break-inside:avoid;margin-bottom:6px}
+li button{all:unset;cursor:pointer}li button:hover{text-decoration:underline}li button:focus-visible{outline:3px solid var(--ink)}
+.ground{height:70px;border-top:4px solid var(--ink);background:
+ repeating-linear-gradient(90deg,var(--grass) 0 24px,var(--grass2) 24px 48px) top/100% 22px no-repeat,
+ repeating-conic-gradient(var(--dirt) 0 25%,var(--dirt2) 0 50%) 0 22px/48px 48px}
+</style>
+<div class="wrap">
+<h1>Grammar Block Wheel</h1>
+<p class="sub">หมุนวงล้อ รับภารกิจ แล้วพูดหรือเขียนเป็นภาษาอังกฤษ</p>
+<div class="bar">
+ <label>Tense <select id="tense"></select></label>
+ <label>ประเภท <select id="kind"><option value="">ทุกประเภท</option><option value="q">ตอบคำถาม</option><option value="s">เล่าเรื่อง</option><option value="m">สร้างประโยค</option></select></label>
+ <button id="easy" aria-pressed="true">Easy: 3 ประโยค</button>
+ <button id="hard" aria-pressed="false">Hero: 6 ประโยค</button>
+ <button id="sound" aria-pressed="true">เสียง</button>
+</div>
+<main>
+ <section class="wheelbox">
+  <div class="stage">
+   <canvas id="wheel" width="1040" height="1040" aria-label="วงล้อสุ่มหัวข้อ"></canvas>
+   <svg class="pointer" viewBox="0 0 11 12" shape-rendering="crispEdges"><path fill="#1d1b22" d="M0 0h11v4h-2v3H7v3H6v2H5v-2H4V7H2V4H0z"/><path fill="#e8552d" d="M1 1h9v2H8v3H6v3H5V6H3V3H1z"/></svg>
+  </div>
+  <button id="spin">SPIN!</button>
+  <div class="row"><span id="left"></span><button id="reset">เริ่มรอบใหม่</button></div>
+  <div class="row"><span id="stars">★ 0</span><button id="addstar">ให้ดาวห้อง +1</button></div>
+ </section>
+ <section class="card block" aria-live="polite">
+  <div class="tags" id="tags"></div>
+  <h2 id="en">Press SPIN to get your quest!</h2>
+  <p id="th">กดปุ่ม SPIN หรือแตะที่วงล้อเพื่อสุ่มหัวข้อ</p>
+  <div id="quest" hidden>
+   <p id="goal" style="font-weight:500;margin:0"></p>
+   <div class="row"><button id="bStruct" aria-pressed="false">โครงสร้าง</button><button id="bStart" aria-pressed="false">ประโยคเริ่มต้น</button><button id="bBonus">ภารกิจโบนัส</button></div>
+   <div class="help" id="struct" hidden></div>
+   <div class="help" id="starter" hidden></div>
+   <div class="help" id="bonus" hidden></div>
+   <div class="row"><span id="clock">1:00</span><button data-sec="60">พูด 1 นาที</button><button data-sec="120">พูด 2 นาที</button><button data-sec="300">เขียน 5 นาที</button></div>
+   <div class="xp"><i id="xp"></i></div>
+   <div class="row"><button id="go">เริ่มจับเวลา</button></div>
+  </div>
+ </section>
+</main>
+<details class="block"><summary>หัวข้อทั้งหมด 40 ข้อ (กดเพื่อเลือกเอง)</summary><ol id="list"></ol></details>
+</div>
+<div class="ground"></div>
+<script>
+const Q=[{"k": "q", "t": ["PS"], "en": "What do you usually do after school?", "th": "หลังเลิกเรียนปกติทำอะไร", "s": "After school, I usually ... . Then I ... ."}, {"k": "q", "t": ["PS"], "en": "What is your favorite food, and why do you like it?", "th": "อาหารจานโปรดคืออะไร ทำไมถึงชอบ", "s": "My favorite food is ... because it ... ."}, {"k": "q", "t": ["PS"], "en": "What does your best friend like to do?", "th": "เพื่อนสนิทของเธอชอบทำอะไร", "s": "My best friend likes ... . He/She also ... ."}, {"k": "s", "t": ["PS"], "en": "Describe your morning from waking up to arriving at school.", "th": "เล่าตอนเช้าตั้งแต่ตื่นจนถึงโรงเรียน", "s": "I wake up at ... . After that, I ... ."}, {"k": "m", "t": ["PS"], "en": "Make 3 sentences about an animal. Do not say its name. Let friends guess!", "th": "แต่ง 3 ประโยคใบ้ชื่อสัตว์ให้เพื่อนทาย", "s": "It lives ... . It eats ... . It can ... ."}, {"k": "q", "t": ["PS"], "en": "How often do you play games, and who do you play with?", "th": "เล่นเกมบ่อยแค่ไหน เล่นกับใคร", "s": "I ... play games. I play with ... ."}, {"k": "q", "t": ["PC"], "en": "What are the people around you doing right now?", "th": "ตอนนี้คนรอบตัวกำลังทำอะไร", "s": "Right now, ... is ...ing."}, {"k": "m", "t": ["PC"], "en": "Act out an activity. Your friends say what you are doing.", "th": "แสดงท่าทาง ให้เพื่อนบอกว่ากำลังทำอะไร", "s": "You are ...ing. / Are you ...ing?"}, {"k": "s", "t": ["PC", "PS"], "en": "Imagine you are at a busy market. Describe what is happening.", "th": "สมมติว่าอยู่ในตลาด เล่าว่ากำลังเกิดอะไรขึ้น", "s": "A woman is ...ing. Some people are ...ing."}, {"k": "s", "t": ["PAS"], "en": "What did you do last weekend?", "th": "สุดสัปดาห์ที่แล้วทำอะไร", "s": "Last weekend, I ... . It was ... ."}, {"k": "s", "t": ["PAS"], "en": "Tell us about the best birthday you ever had.", "th": "เล่าวันเกิดที่ดีที่สุด", "s": "On my ... birthday, I ... . I felt ... ."}, {"k": "s", "t": ["PAS"], "en": "Tell a funny thing that happened at school.", "th": "เล่าเรื่องตลกที่เกิดที่โรงเรียน", "s": "One day, ... . Everyone ... ."}, {"k": "q", "t": ["PAS"], "en": "What was your favorite cartoon when you were little?", "th": "ตอนเด็กชอบการ์ตูนเรื่องอะไร", "s": "When I was little, I liked ... because ... ."}, {"k": "s", "t": ["PAS"], "en": "You found a mysterious box yesterday. What happened next?", "th": "เมื่อวานเจอกล่องปริศนา แล้วเกิดอะไรขึ้น", "s": "Yesterday, I found a box. I opened it and ... ."}, {"k": "s", "t": ["PAS"], "en": "Tell about a trip you remember well.", "th": "เล่าการเดินทางที่จำได้ดี", "s": "Last ..., I went to ... . I saw ... ."}, {"k": "m", "t": ["PAS"], "en": "Make 3 questions to ask a friend about yesterday.", "th": "แต่งคำถาม 3 ข้อถามเพื่อนเรื่องเมื่อวาน", "s": "Did you ...? Where did you ...? What did you ...?"}, {"k": "s", "t": ["PAC", "PAS"], "en": "What were you doing at 8 o'clock last night?", "th": "สองทุ่มเมื่อคืนกำลังทำอะไรอยู่", "s": "At 8 o'clock, I was ...ing when ... ."}, {"k": "s", "t": ["PAC", "PAS"], "en": "A strange noise! What were you doing when you heard it?", "th": "ได้ยินเสียงแปลก ตอนนั้นกำลังทำอะไร", "s": "I was ...ing when I heard ... ."}, {"k": "m", "t": ["PAC"], "en": "The lights went out. Say what 3 people were doing.", "th": "ไฟดับ บอกว่า 3 คนกำลังทำอะไรอยู่", "s": "My mom was ...ing while my dad was ...ing."}, {"k": "q", "t": ["FW"], "en": "What will the world look like in 50 years?", "th": "อีก 50 ปีโลกจะเป็นอย่างไร", "s": "In 50 years, people will ... . There will be ... ."}, {"k": "q", "t": ["FW"], "en": "If a new student comes to class, how will you help?", "th": "ถ้ามีนักเรียนใหม่ จะช่วยเขาอย่างไร", "s": "I will ... . I will also ... ."}, {"k": "m", "t": ["FW"], "en": "Be a fortune teller. Tell your friend's future in 3 sentences.", "th": "เป็นหมอดู ทำนายอนาคตเพื่อน 3 ประโยค", "s": "You will ... . You won't ... ."}, {"k": "q", "t": ["GT"], "en": "What are you going to do on your next holiday?", "th": "ปิดเทอมหน้าจะไปทำอะไร", "s": "I am going to ... . I am going to visit ... ."}, {"k": "s", "t": ["GT"], "en": "Plan a class party. What are you going to prepare?", "th": "วางแผนปาร์ตี้ห้องเรียน จะเตรียมอะไร", "s": "We are going to ... . I am going to bring ... ."}, {"k": "q", "t": ["GT", "FW"], "en": "What are you going to be when you grow up?", "th": "โตขึ้นอยากเป็นอะไร", "s": "I am going to be a ... . I will ... ."}, {"k": "q", "t": ["PP"], "en": "What places have you visited? Which one do you like most?", "th": "เคยไปที่ไหนมาบ้าง ชอบที่ไหนที่สุด", "s": "I have been to ... . I like ... most."}, {"k": "m", "t": ["PP", "PAS"], "en": "Ask a friend: \"Have you ever...?\" Then ask one more question.", "th": "ถามเพื่อนว่า เคย...ไหม แล้วถามต่ออีกข้อ", "s": "Have you ever ...? When did you ...?"}, {"k": "q", "t": ["PP"], "en": "What is something new you have learned this year?", "th": "ปีนี้ได้เรียนรู้อะไรใหม่", "s": "I have learned to ... . I have also ... ."}, {"k": "s", "t": ["PP", "PS"], "en": "How long have you had your favorite thing? Tell us about it.", "th": "ของรักของหวง มีมานานแค่ไหน เล่าให้ฟัง", "s": "I have had my ... for ... . It is ... ."}, {"k": "q", "t": ["CAN"], "en": "What can you do well? What can't you do yet?", "th": "ทำอะไรได้ดี อะไรยังทำไม่ได้", "s": "I can ... , but I can't ... yet."}, {"k": "q", "t": ["CAN", "FW"], "en": "If you have one superpower, what will you do?", "th": "ถ้ามีพลังวิเศษหนึ่งอย่าง จะทำอะไร", "s": "If I have ..., I will ... . I can ... ."}, {"k": "m", "t": ["SH"], "en": "Give 3 pieces of advice to a friend who always wakes up late.", "th": "แนะนำเพื่อนที่ตื่นสายประจำ 3 ข้อ", "s": "You should ... . You shouldn't ... ."}, {"k": "q", "t": ["SH"], "en": "What should we do to keep our school clean?", "th": "ควรทำอย่างไรให้โรงเรียนสะอาด", "s": "We should ... because ... ."}, {"k": "m", "t": ["CMP"], "en": "Compare a cat and a dog. Which is better for you?", "th": "เปรียบเทียบแมวกับหมา", "s": "A dog is ...er than a cat. A cat is more ... ."}, {"k": "m", "t": ["CMP"], "en": "Talk about the tallest, the funniest, or the best thing you know.", "th": "พูดถึงสิ่งที่สูงที่สุด ตลกที่สุด หรือดีที่สุด", "s": "The ...est ... I know is ... ."}, {"k": "m", "t": ["IMP"], "en": "Teach us how to make your favorite snack.", "th": "สอนวิธีทำของว่างที่ชอบ", "s": "First, ... . Next, ... . Finally, ... ."}, {"k": "m", "t": ["IMP"], "en": "Give directions from our classroom to the canteen.", "th": "บอกทางจากห้องเรียนไปโรงอาหาร", "s": "Go ... . Turn left/right at ... ."}, {"k": "m", "t": ["TIS"], "en": "Describe your dream house: what is in it?", "th": "บรรยายบ้านในฝันว่ามีอะไรบ้าง", "s": "There is a ... . There are some ... ."}, {"k": "s", "t": ["FW", "CAN"], "en": "You are lost on a block island. How will you survive?", "th": "ติดเกาะบล็อก จะเอาตัวรอดอย่างไร", "s": "First, I will ... . I can use ... to ... ."}, {"k": "s", "t": ["PAS", "PP"], "en": "Tell about a time you helped someone, or someone helped you.", "th": "เล่าตอนที่เธอช่วยคนอื่นหรือมีคนช่วยเธอ", "s": "One time, ... . Since then, I have ... ."}];
+const TN={PS:["Present Simple","S + V1 (s/es) | don't / doesn't + V1 | Do / Does + S + V1?"],
+PC:["Present Continuous","S + am/is/are + V-ing | Am/Is/Are + S + V-ing?"],
+PAS:["Past Simple","S + V2 | didn't + V1 | Did + S + V1?"],
+PAC:["Past Continuous","S + was/were + V-ing | ... when + S + V2"],
+FW:["Future: will","S + will / won't + V1 | Will + S + V1?"],
+GT:["Be going to","S + am/is/are going to + V1"],
+PP:["Present Perfect","S + have/has + V3 | Have you ever + V3?"],
+CAN:["Can / Can't","S + can / can't + V1 | Can + S + V1?"],
+SH:["Should","S + should / shouldn't + V1"],
+CMP:["Comparison","adj-er than / more + adj + than | the adj-est / the most + adj"],
+IMP:["Imperative","V1 + ... | Don't + V1 | First, Next, Then, Finally"],
+TIS:["There is / There are","There is + a/an + นามเอกพจน์ | There are + นามพหูพจน์"]};
+const KN={q:"ตอบคำถาม",s:"เล่าเรื่อง",m:"สร้างประโยค"};
+const BONUS=["Use “because” one time. (ใช้ because)","Use “but” one time. (ใช้ but)","Add 2 adjectives. (เติมคำคุณศัพท์ 2 คำ)","Add a time word or phrase. (เติมคำบอกเวลา)","Say one negative sentence. (มีประโยคปฏิเสธ 1 ประโยค)","A friend asks you one question. Answer it. (ตอบคำถามเพื่อน 1 ข้อ)","Use a place with in / on / at. (บอกสถานที่)","Link ideas with “and then”. (เชื่อมด้วย and then)"];
+const COL=["#5cad3a","#ffd23f","#4aa8e0","#e8552d","#a57ad6","#c9cbd1","#f08fb4","#c08a55"];
+const $=id=>document.getElementById(id),cv=$("wheel"),g=cv.getContext("2d");
+let used=new Set(),rot=0,busy=false,cur=null,hard=false,snd=true,total=60,remain=60,timer=null,stars=0,ac;
+try{const s=JSON.parse(localStorage.getItem("gbw"))||{};used=new Set(s.used||[]);stars=s.stars||0}catch(e){}
+const save=()=>{try{localStorage.setItem("gbw",JSON.stringify({used:[...used],stars}))}catch(e){}};
+const filtered=()=>Q.map((q,i)=>i).filter(i=>(!$("tense").value||Q[i].t.includes($("tense").value))&&(!$("kind").value||Q[i].k===$("kind").value));
+const pool=()=>filtered().filter(i=>!used.has(i));
+function beep(f,d=.05){if(!snd)return;try{ac=ac||new AudioContext();const o=ac.createOscillator(),v=ac.createGain();o.type="square";o.frequency.value=f;v.gain.setValueAtTime(.06,ac.currentTime);v.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(v).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
+let shown=[];
+function draw(){
+ const c=520,R=490,n=shown.length;g.clearRect(0,0,1040,1040);
+ g.save();g.translate(c,c);g.rotate(rot);
+ const a=2*Math.PI/Math.max(n,1);
+ shown.forEach((id,j)=>{const s=-Math.PI/2+j*a;g.beginPath();g.moveTo(0,0);g.arc(0,0,R,s,s+a);g.closePath();
+  g.fillStyle=COL[(j%COL.length+(n%COL.length===1&&j===n-1?3:0))%COL.length];g.fill();g.lineWidth=4;g.strokeStyle="#1d1b22";g.stroke();
+  g.save();g.rotate(s+a/2);g.fillStyle="#1d1b22";g.font=`700 ${n>30?36:48}px 'Pixelify Sans',monospace`;g.textAlign="right";g.textBaseline="middle";g.fillText(id+1,R-62,0);g.restore()});
+ for(let i=0;i<40;i++){const t=i*Math.PI/20;g.save();g.rotate(t);g.fillStyle=i%2?"#8a5a35":"#6e4628";g.fillRect(R-13,-17,34,34);g.lineWidth=4;g.strokeRect(R-13,-17,34,34);g.restore()}
+ g.restore();
+ // centre cube
+ g.fillStyle="#8a5a35";g.fillRect(c-90,c-90,180,180);g.fillStyle="#5cad3a";g.fillRect(c-90,c-90,180,60);
+ for(let x=0;x<6;x++)if(x%2)g.fillRect(c-90+x*30,c-30,30,30);
+ g.lineWidth=10;g.strokeStyle="#1d1b22";g.strokeRect(c-90,c-90,180,180);
+ g.fillStyle="#fff";g.font="700 90px 'Pixelify Sans',monospace";g.textAlign="center";g.textBaseline="middle";g.fillText("?",c,c+22);
+}
+function refresh(){shown=pool();rot=0;draw();const f=filtered().length;
+ $("left").textContent=shown.length?`เหลือ ${shown.length} จาก ${f} หัวข้อ`:f?"ครบทุกหัวข้อแล้ว กดเริ่มรอบใหม่":"ไม่มีหัวข้อที่ตรง ลองเปลี่ยนตัวกรอง";
+ $("spin").disabled=!shown.length;}
+function goal(){$("goal").textContent=hard?"Hero: พูดหรือเขียนอย่างน้อย 6 ประโยค และทำภารกิจโบนัส":"Easy: พูดหรือเขียนอย่างน้อย 3 ประโยค"}
+function toggle(btn,box,on){$(box).hidden=!on;$(btn).setAttribute("aria-pressed",on)}
+function setTime(s){clearInterval(timer);timer=null;total=remain=s;tick();$("go").textContent="เริ่มจับเวลา"}
+function tick(){$("clock").textContent=`${Math.floor(remain/60)}:${String(remain%60).padStart(2,"0")}`;$("clock").classList.toggle("end",remain<=10);$("xp").style.width=100*remain/total+"%"}
+function bonus(){let t;do t=BONUS[Math.random()*BONUS.length|0];while($("bonus").dataset.t===t);$("bonus").dataset.t=t;$("bonus").innerHTML="<b>BONUS</b><p>"+t+"</p>";$("bonus").hidden=false}
+function show(i){cur=i;const q=Q[i];
+ $("tags").innerHTML=`<span class="tag">#${i+1}</span><span class="tag">${KN[q.k]}</span>`+q.t.map(t=>`<span class="tag hint">ใบ้: ${TN[t][0]}</span>`).join("");
+ $("en").textContent=q.en;$("th").textContent=q.th;
+ $("struct").innerHTML=q.t.map(t=>`<b>${TN[t][0]}</b><p>${TN[t][1].split(" | ").join("<br>")}</p>`).join("");
+ $("starter").innerHTML="<b>Sentence starter</b><p></p>";$("starter").lastChild.textContent=q.s;
+ toggle("bStruct","struct",false);toggle("bStart","starter",!hard);$("bonus").hidden=true;if(hard)bonus();
+ $("quest").hidden=false;goal();setTime(total)}
+$("spin").onclick=cv.onclick=()=>{
+ if(busy||!shown.length)return;busy=true;$("spin").disabled=true;clearInterval(timer);timer=null;
+ const n=shown.length,j=Math.random()*n|0,a=2*Math.PI/n,id=shown[j];
+ const end=6*2*Math.PI-(j+.2+Math.random()*.6)*a,start=rot=0,dur=matchMedia("(prefers-reduced-motion:reduce)").matches?300:4200;
+ let t0=null,last=0;
+ const step=ts=>{t0=t0??ts;const p=Math.min((ts-t0)/dur,1);rot=start+end*(1-Math.pow(1-p,4));const k=Math.floor(rot/(Math.PI/10));if(k!==last){last=k;beep(520)}draw();
+  if(p<1)return requestAnimationFrame(step);
+  busy=false;used.add(id);save();show(id);[523,659,784,1047].forEach((f,i)=>setTimeout(()=>beep(f,.15),i*100));
+  const f=filtered().length,l=pool().length;$("left").textContent=`ได้หัวข้อที่ ${id+1} · เหลือ ${l} จาก ${f}`;
+  $("spin").disabled=false;
+  // wheel keeps showing the result until the next spin
+  $("spin").dataset.stale="1";
+  if(innerWidth<821)$("en").scrollIntoView({behavior:"smooth",block:"center"})};
+ if($("spin").dataset.stale){delete $("spin").dataset.stale;busy=false;refresh();if(!shown.length)return;return $("spin").onclick()}
+ requestAnimationFrame(step)};
+$("reset").onclick=()=>{if(busy)return;used.clear();save();delete $("spin").dataset.stale;refresh()};
+$("tense").innerHTML='<option value="">ทุก tense</option>'+Object.entries(TN).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join("");
+$("tense").onchange=$("kind").onchange=()=>{if(busy)return;delete $("spin").dataset.stale;refresh()};
+const level=h=>{hard=h;$("hard").setAttribute("aria-pressed",h);$("easy").setAttribute("aria-pressed",!h);if(cur!==null){goal();toggle("bStart","starter",!h);if(h)bonus();else $("bonus").hidden=true}};
+$("easy").onclick=()=>level(false);$("hard").onclick=()=>level(true);
+$("sound").onclick=()=>{snd=!snd;$("sound").setAttribute("aria-pressed",snd)};
+$("bStruct").onclick=()=>toggle("bStruct","struct",$("struct").hidden);
+$("bStart").onclick=()=>toggle("bStart","starter",$("starter").hidden);
+$("bBonus").onclick=bonus;
+document.querySelectorAll("[data-sec]").forEach(b=>b.onclick=()=>setTime(+b.dataset.sec));
+$("go").onclick=()=>{if(timer){clearInterval(timer);timer=null;$("go").textContent="จับเวลาต่อ";return}
+ if(!remain)remain=total;tick();$("go").textContent="หยุดชั่วคราว";
+ timer=setInterval(()=>{remain--;tick();if(remain<=0){clearInterval(timer);timer=null;$("go").textContent="เริ่มใหม่";[880,660,440].forEach((f,i)=>setTimeout(()=>beep(f,.3),i*250))}},1000)};
+const st=()=>$("stars").textContent="★ "+stars;st();
+$("addstar").onclick=()=>{stars++;st();save();beep(988,.12)};
+Q.forEach((q,i)=>{const li=document.createElement("li"),b=document.createElement("button");b.textContent=`${q.en} (${q.t.map(t=>TN[t][0]).join(", ")})`;b.onclick=()=>{if(busy)return;show(i);$("en").scrollIntoView({block:"center"})};li.append(b);$("list").append(li)});
+refresh();document.fonts&&document.fonts.ready.then(draw);
+</script>
+
+</body></html>
