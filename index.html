@@ -1,53 +1,89 @@
 <!doctype html>
 <html lang="th"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>body{margin:0}[hidden]{display:none!important}</style></head><body>
 <title>Grammar Block Wheel</title>
-<meta name="claude:search" content="วงล้อสุ่มหัวข้อฝึก speaking และ writing ภาษาอังกฤษ 40 หัวข้อ พร้อมใบ้ tense และตัวจับเวลา สำหรับใช้ในห้องเรียน ธีมเกมบล็อกพิกเซล">
+<meta name="claude:search" content="วงล้อสุ่มหัวข้อฝึก speaking และ writing ภาษาอังกฤษ 40 หัวข้อ พร้อมใบ้ tense ตัวจับเวลา เปลี่ยนธีมสีได้ 4 แบบ ใช้ในห้องเรียน">
 <meta name="claude:viewport-fit-sides" content="cover">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@500;700&family=Mitr:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700&family=Noto+Sans+Thai:wght@400;500;600&family=Pixelify+Sans:wght@700&display=swap">
 <style>
-/* layout: HUD title, wheel left, quest card right, grass-and-dirt ground. Single look: daytime block world */
-:root{--sky:#7cc4f5;--sky2:#c9ecff;--ink:#1d1b22;--grass:#5cad3a;--grass2:#478c2c;--dirt:#8a5a35;--dirt2:#6e4628;--stone:#c9cbd1;--stone2:#8d9099;--gold:#ffd23f;--lava:#e8552d;--paper:#fff8e3;
---px:'Pixelify Sans','Mitr',monospace;--body:'Mitr',system-ui,sans-serif}
-body{background:linear-gradient(var(--sky),var(--sky2) 70%);color:var(--ink);font-family:var(--body);font-weight:300;min-height:100vh;position:relative}
-.wrap{max-width:1180px;margin:auto;padding-block:16px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
-h1{font-family:var(--px);font-size:clamp(30px,6vw,56px);margin:0;text-align:center;color:#fff;text-shadow:4px 4px 0 var(--ink),-2px -2px 0 var(--ink),2px -2px 0 var(--ink),-2px 2px 0 var(--ink)}
-.sub{text-align:center;margin:6px 0 14px;font-weight:400}
-.block{border:4px solid var(--ink);box-shadow:inset 4px 4px 0 #ffffff90,inset -4px -4px 0 #00000038,6px 6px 0 #00000040}
-.bar{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;margin-bottom:16px}
-button,select{font-family:var(--px),var(--body);font-size:17px;border:3px solid var(--ink);background:var(--stone);color:var(--ink);padding:8px 14px;cursor:pointer;box-shadow:inset 3px 3px 0 #ffffff90,inset -3px -3px 0 #00000040}
-button:hover:not(:disabled){filter:brightness(1.08)}button:active:not(:disabled){transform:translateY(2px)}
-button:disabled{opacity:.55;cursor:default}button:focus-visible,select:focus-visible{outline:4px solid #fff;outline-offset:2px}
-button[aria-pressed=true]{background:var(--gold)}
-main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:22px;align-items:start}
+/* layout: drifting-cloud sky, wheel left, quest card right, four switchable scenery themes. Fredoka for display and digits, Nunito + Noto Sans Thai for reading, pixel face only on the title */
+:root{--sky:#7cc4f5;--sky2:#c9ecff;--edge:#1d1b22;--on:#1d1b22;--muted:#5a5566;--paper:#fff8e3;--btn:#e8eaf0;--acc:#3f8f26;--acc2:#ffd23f;--rim:#8a5a35;--g1:#5cad3a;--g2:#478c2c;--d1:#8a5a35;--d2:#6e4628;--cloud:#fff;--cloudo:.65;
+--display:'Fredoka','Noto Sans Thai',system-ui,sans-serif;--body:'Nunito','Noto Sans Thai',system-ui,sans-serif;--px:'Pixelify Sans','Fredoka',monospace}
+:root[data-th="sunset"]{--sky:#ff9a8b;--sky2:#ffe0b5;--paper:#fff4ea;--acc:#d9432d;--acc2:#ffd166;--rim:#6a3d5c;--g1:#7a3b69;--g2:#5a2a55;--btn:#f6e6ea}
+:root[data-th="ocean"]{--sky:#4cc9e4;--sky2:#dcf7ff;--paper:#f2fdff;--acc:#0b7f8c;--acc2:#ffd166;--rim:#1b5e7a;--g1:#f0d39a;--g2:#1e88a8;--btn:#e3f1f5}
+:root[data-th="night"]{--sky:#161a45;--sky2:#3b3f8f;--edge:#0b0c22;--on:#f4f1ff;--muted:#bdb9e6;--paper:#262a52;--btn:#d9dcf5;--acc:#6a49f0;--acc2:#ffd23f;--rim:#0f1130;--g1:#20245a;--g2:#151840;--cloud:#8d92ff;--cloudo:.16}
+body{background:linear-gradient(var(--sky),var(--sky2) 80%) fixed;color:var(--on);font-family:var(--body);font-size:16px;min-height:100vh;position:relative;overflow-x:hidden}
+.cloud{position:fixed;top:var(--t);left:0;width:140px;height:44px;background:var(--cloud);opacity:var(--cloudo);border-radius:44px;z-index:0;pointer-events:none;animation:drift var(--d) linear var(--o) infinite}
+.cloud::before,.cloud::after{content:"";position:absolute;background:inherit;border-radius:50%}
+.cloud::before{width:60px;height:60px;left:22px;top:-28px}.cloud::after{width:46px;height:46px;left:70px;top:-20px}
+@keyframes drift{from{transform:translateX(-200px)}to{transform:translateX(calc(100vw + 60px))}}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
+.wrap{position:relative;z-index:1;max-width:1180px;margin:auto;padding-block:16px 40px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1{font-family:var(--px);font-size:clamp(30px,6vw,56px);margin:0;text-align:center;color:#fff;text-shadow:3px 3px 0 var(--edge),-2px -2px 0 var(--edge),2px -2px 0 var(--edge),-2px 2px 0 var(--edge)}
+.sub{text-align:center;margin:6px 0 14px;font-weight:600;font-size:18px;color:var(--on)}
+:root:not([data-th="night"]) .sub{color:#12324a}
+:root[data-th="night"] .sub{color:#fff}
+.bar{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center;margin-bottom:12px}
+.bar label{font-weight:700;display:flex;gap:6px;align-items:center}
+:root:not([data-th="night"]) .bar label,:root:not([data-th="night"]) .swlabel{color:#12324a}
+:root[data-th="night"] .bar label,:root[data-th="night"] .swlabel{color:#fff}
+.swlabel{font-weight:700}
+button,select{font-family:var(--display);font-size:17px;font-weight:500;border:3px solid var(--edge);border-radius:12px;background:var(--btn);color:#1d1b22;padding:8px 16px;cursor:pointer;box-shadow:0 4px 0 var(--edge)}
+select{box-shadow:none;padding:8px 10px}
+button:hover:not(:disabled){filter:brightness(1.06)}
+button:active:not(:disabled){transform:translateY(3px);box-shadow:0 1px 0 var(--edge)}
+button:disabled{opacity:.5;cursor:default}
+button:focus-visible,select:focus-visible{outline:4px solid #fff;outline-offset:2px}
+button[aria-pressed=true]{background:var(--acc2)}
+.sw{width:36px;height:36px;padding:0;border-radius:50%}
+.sw[aria-pressed=true]{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--edge)}
+.mini{font-size:15px;padding:4px 12px;margin-top:8px;box-shadow:0 3px 0 var(--edge)}
+main{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:24px;align-items:start}
 @media(max-width:820px){main{grid-template-columns:minmax(0,1fr)}}
 .wheelbox{display:flex;flex-direction:column;align-items:center;gap:14px;min-width:0}
-.stage{position:relative;width:100%;max-width:520px}
-canvas{width:100%;aspect-ratio:1;display:block;cursor:pointer}
-.pointer{position:absolute;left:50%;top:-6px;width:44px;margin-left:-22px;filter:drop-shadow(3px 3px 0 #0005)}
-#spin{font-size:30px;font-weight:700;background:var(--grass);color:#fff;text-shadow:2px 2px 0 var(--ink);padding:12px 54px}
-#left{font-weight:400}
-.card{background:var(--paper);padding:20px;min-width:0}
+.stage{position:relative;width:100%;max-width:520px;padding-top:16px}
+canvas#wheel{width:100%;aspect-ratio:1;display:block;cursor:pointer;filter:drop-shadow(0 10px 0 rgba(0,0,0,.18))}
+.pointer{position:absolute;left:50%;top:0;width:46px;margin-left:-23px;filter:drop-shadow(0 3px 0 rgba(0,0,0,.3));z-index:2}
+.pointer path{fill:var(--acc);stroke:var(--edge);stroke-width:3}
+#spin{font-size:32px;font-weight:700;background:var(--acc);color:#fff;text-shadow:0 2px 0 rgba(0,0,0,.35);padding:10px 64px;border-radius:18px}
+#left{font-weight:700}
+:root:not([data-th="night"]) #left,:root:not([data-th="night"]) #stars{color:#12324a}
+:root[data-th="night"] #left,:root[data-th="night"] #stars{color:#fff}
+.panel{background:var(--paper);color:var(--on);border:4px solid var(--edge);border-radius:22px;box-shadow:0 8px 0 rgba(0,0,0,.25);padding:20px;min-width:0}
 .tags{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.tag{font-family:var(--px);border:3px solid var(--ink);padding:2px 10px;background:#fff}
-.hint{background:var(--gold)}
-#en{font-family:var(--px),var(--body);font-weight:500;font-size:clamp(25px,3.4vw,36px);line-height:1.25;margin:14px 0 6px;text-wrap:balance}
-#th{margin:0 0 14px;font-size:17px;color:#55505f}
-.help{border:3px dashed var(--dirt);padding:10px 14px;margin-top:10px}
-.help b{font-family:var(--px);font-weight:700;display:block}
-.help p{margin:4px 0 0;font-size:17px;line-height:1.6}
-.row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
-#clock{font-family:var(--px);font-weight:700;font-size:44px;font-variant-numeric:tabular-nums;min-width:110px}
-#clock.end{color:var(--lava)}
-.xp{height:20px;border:3px solid var(--ink);background:#444;margin-top:8px}.xp i{display:block;height:100%;width:100%;background:#8ee04a}
-#stars{font-family:var(--px);font-size:22px}
-details{margin-top:24px;background:var(--stone);padding:12px 16px}
-summary{font-family:var(--px);font-size:20px;cursor:pointer}
+.tag{font-family:var(--display);font-weight:500;border:3px solid var(--edge);border-radius:999px;padding:1px 12px;background:#fff;color:#1d1b22}
+.hint{background:var(--acc2)}
+#en{font-family:var(--display);font-weight:600;font-size:clamp(25px,3.2vw,34px);line-height:1.3;margin:14px 0 6px;text-wrap:balance}
+#th{margin:0 0 14px;font-size:18px;color:var(--muted)}
+body.big #en{font-size:clamp(34px,5vw,54px)}body.big #th{font-size:24px}body.big .help p{font-size:23px}body.big #goal{font-size:20px}
+#goal{font-weight:700;margin:0;font-size:17px}
+.help{border:3px dashed var(--rim);border-radius:14px;padding:10px 14px;margin-top:10px}
+:root[data-th="night"] .help{border-color:#8b86d6}
+.help b{font-family:var(--display);font-weight:600;display:block}
+.help p{margin:4px 0 0;font-size:18px;line-height:1.6}
+.row{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;align-items:center}
+#clock{font-family:var(--display);font-weight:600;font-size:46px;font-variant-numeric:tabular-nums;min-width:110px;line-height:1}
+#clock.end{color:#e8402a}
+.xp{height:18px;border:3px solid var(--edge);border-radius:999px;background:#0003;margin-top:12px;overflow:hidden}
+.xp i{display:block;height:100%;width:100%;background:#58c52f;transition:width 1s linear}
+.xp.end i{background:#e8402a}
+#stars{font-family:var(--display);font-weight:600;font-size:24px}
+details{margin-top:26px;background:var(--btn);color:#1d1b22;border:4px solid var(--edge);border-radius:18px;padding:12px 18px}
+summary{font-family:var(--display);font-weight:600;font-size:20px;cursor:pointer}
 ol{padding-left:2.2em;columns:2 340px;gap:30px}li{break-inside:avoid;margin-bottom:6px}
-li button{all:unset;cursor:pointer}li button:hover{text-decoration:underline}li button:focus-visible{outline:3px solid var(--ink)}
-.ground{height:70px;border-top:4px solid var(--ink);background:
- repeating-linear-gradient(90deg,var(--grass) 0 24px,var(--grass2) 24px 48px) top/100% 22px no-repeat,
- repeating-conic-gradient(var(--dirt) 0 25%,var(--dirt2) 0 50%) 0 22px/48px 48px}
+li button{all:unset;cursor:pointer;line-height:1.4}li button:hover{text-decoration:underline}li button:focus-visible{outline:3px solid var(--edge)}
+li.done button{opacity:.55}li.done::marker{content:"✓ ";font-weight:700}
+.ground{position:relative;z-index:1;height:70px;border-top:4px solid var(--edge);background:
+ repeating-linear-gradient(90deg,var(--g1) 0 24px,var(--g2) 24px 48px) top/100% 22px no-repeat,
+ repeating-conic-gradient(var(--d1) 0 25%,var(--d2) 0 50%) 0 22px/48px 48px}
+.hills{position:relative;z-index:1;display:none;width:100%;height:100px;margin-bottom:-4px}
+:root:not([data-th="block"]) .ground{display:none}
+:root:not([data-th="block"]) .hills{display:block}
+@media(prefers-reduced-motion:reduce){.cloud{animation:none;left:12%}.xp i{transition:none}}
 </style>
+<i class="cloud" style="--t:7%;--d:95s;--o:-20s"></i>
+<i class="cloud" style="--t:30%;--d:130s;--o:-90s"></i>
+<i class="cloud" style="--t:62%;--d:110s;--o:-45s"></i>
+<canvas id="fx"></canvas>
 <div class="wrap">
 <h1>Grammar Block Wheel</h1>
 <p class="sub">หมุนวงล้อ รับภารกิจ แล้วพูดหรือเขียนเป็นภาษาอังกฤษ</p>
@@ -56,37 +92,47 @@ li button{all:unset;cursor:pointer}li button:hover{text-decoration:underline}li 
  <label>ประเภท <select id="kind"><option value="">ทุกประเภท</option><option value="q">ตอบคำถาม</option><option value="s">เล่าเรื่อง</option><option value="m">สร้างประโยค</option></select></label>
  <button id="easy" aria-pressed="true">Easy: 3 ประโยค</button>
  <button id="hard" aria-pressed="false">Hero: 6 ประโยค</button>
- <button id="sound" aria-pressed="true">เสียง</button>
+</div>
+<div class="bar">
+ <span class="swlabel">ธีม</span>
+ <button class="sw" data-th="block" aria-label="ธีมบล็อก" title="บล็อก" style="background:linear-gradient(#7cc4f5 50%,#5cad3a 50%)"></button>
+ <button class="sw" data-th="sunset" aria-label="ธีมพระอาทิตย์ตก" title="พระอาทิตย์ตก" style="background:linear-gradient(#ff9a8b 50%,#9b5de5 50%)"></button>
+ <button class="sw" data-th="ocean" aria-label="ธีมทะเล" title="ทะเล" style="background:linear-gradient(#4cc9e4 50%,#f0d39a 50%)"></button>
+ <button class="sw" data-th="night" aria-label="ธีมกลางคืน" title="กลางคืน" style="background:linear-gradient(#161a45 50%,#6a49f0 50%)"></button>
+ <button id="big" aria-pressed="false">A+ ตัวใหญ่</button>
+ <button id="sound" aria-pressed="true">เสียง: เปิด</button>
+ <button id="full">เต็มจอ</button>
 </div>
 <main>
  <section class="wheelbox">
   <div class="stage">
+   <svg class="pointer" viewBox="0 0 40 52"><path d="M20 50 L5 20 A17 17 0 1 1 35 20 Z"/><circle cx="20" cy="18" r="6" fill="#fff"/></svg>
    <canvas id="wheel" width="1040" height="1040" aria-label="วงล้อสุ่มหัวข้อ"></canvas>
-   <svg class="pointer" viewBox="0 0 11 12" shape-rendering="crispEdges"><path fill="#1d1b22" d="M0 0h11v4h-2v3H7v3H6v2H5v-2H4V7H2V4H0z"/><path fill="#e8552d" d="M1 1h9v2H8v3H6v3H5V6H3V3H1z"/></svg>
   </div>
   <button id="spin">SPIN!</button>
-  <div class="row"><span id="left"></span><button id="reset">เริ่มรอบใหม่</button></div>
+  <div class="row" style="justify-content:center"><span id="left"></span><button id="reset">เริ่มรอบใหม่</button></div>
   <div class="row"><span id="stars">★ 0</span><button id="addstar">ให้ดาวห้อง +1</button></div>
  </section>
- <section class="card block" aria-live="polite">
+ <section class="panel" aria-live="polite">
   <div class="tags" id="tags"></div>
   <h2 id="en">Press SPIN to get your quest!</h2>
   <p id="th">กดปุ่ม SPIN หรือแตะที่วงล้อเพื่อสุ่มหัวข้อ</p>
   <div id="quest" hidden>
-   <p id="goal" style="font-weight:500;margin:0"></p>
-   <div class="row"><button id="bStruct" aria-pressed="false">โครงสร้าง</button><button id="bStart" aria-pressed="false">ประโยคเริ่มต้น</button><button id="bBonus">ภารกิจโบนัส</button></div>
+   <p id="goal"></p>
+   <div class="row" style="margin-top:10px"><button id="bStruct" aria-pressed="false">โครงสร้าง</button><button id="bStart" aria-pressed="false">ประโยคเริ่มต้น</button><button id="bBonus" aria-pressed="false">ภารกิจโบนัส</button></div>
    <div class="help" id="struct" hidden></div>
    <div class="help" id="starter" hidden></div>
-   <div class="help" id="bonus" hidden></div>
+   <div class="help" id="bonus" hidden><b>BONUS</b><p id="bt"></p><button class="mini" id="bRe">สุ่มภารกิจอื่น</button></div>
    <div class="row"><span id="clock">1:00</span><button data-sec="60">พูด 1 นาที</button><button data-sec="120">พูด 2 นาที</button><button data-sec="300">เขียน 5 นาที</button></div>
-   <div class="xp"><i id="xp"></i></div>
+   <div class="xp" id="xpb"><i id="xp"></i></div>
    <div class="row"><button id="go">เริ่มจับเวลา</button></div>
   </div>
  </section>
 </main>
-<details class="block"><summary>หัวข้อทั้งหมด 40 ข้อ (กดเพื่อเลือกเอง)</summary><ol id="list"></ol></details>
+<details><summary>หัวข้อทั้งหมด 40 ข้อ · ใช้แล้ว <span id="cnt">0</span> (กดเพื่อเลือกเอง)</summary><ol id="list"></ol></details>
 </div>
 <div class="ground"></div>
+<svg class="hills" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 55 C200 5 380 15 560 50 S900 95 1200 35 V120 H0Z" fill="var(--g2)"/><path d="M0 88 C250 40 450 60 650 86 S1000 112 1200 72 V120 H0Z" fill="var(--g1)"/></svg>
 <script>
 const Q=[{"k": "q", "t": ["PS"], "en": "What do you usually do after school?", "th": "หลังเลิกเรียนปกติทำอะไร", "s": "After school, I usually ... . Then I ... ."}, {"k": "q", "t": ["PS"], "en": "What is your favorite food, and why do you like it?", "th": "อาหารจานโปรดคืออะไร ทำไมถึงชอบ", "s": "My favorite food is ... because it ... ."}, {"k": "q", "t": ["PS"], "en": "What does your best friend like to do?", "th": "เพื่อนสนิทของเธอชอบทำอะไร", "s": "My best friend likes ... . He/She also ... ."}, {"k": "s", "t": ["PS"], "en": "Describe your morning from waking up to arriving at school.", "th": "เล่าตอนเช้าตั้งแต่ตื่นจนถึงโรงเรียน", "s": "I wake up at ... . After that, I ... ."}, {"k": "m", "t": ["PS"], "en": "Make 3 sentences about an animal. Do not say its name. Let friends guess!", "th": "แต่ง 3 ประโยคใบ้ชื่อสัตว์ให้เพื่อนทาย", "s": "It lives ... . It eats ... . It can ... ."}, {"k": "q", "t": ["PS"], "en": "How often do you play games, and who do you play with?", "th": "เล่นเกมบ่อยแค่ไหน เล่นกับใคร", "s": "I ... play games. I play with ... ."}, {"k": "q", "t": ["PC"], "en": "What are the people around you doing right now?", "th": "ตอนนี้คนรอบตัวกำลังทำอะไร", "s": "Right now, ... is ...ing."}, {"k": "m", "t": ["PC"], "en": "Act out an activity. Your friends say what you are doing.", "th": "แสดงท่าทาง ให้เพื่อนบอกว่ากำลังทำอะไร", "s": "You are ...ing. / Are you ...ing?"}, {"k": "s", "t": ["PC", "PS"], "en": "Imagine you are at a busy market. Describe what is happening.", "th": "สมมติว่าอยู่ในตลาด เล่าว่ากำลังเกิดอะไรขึ้น", "s": "A woman is ...ing. Some people are ...ing."}, {"k": "s", "t": ["PAS"], "en": "What did you do last weekend?", "th": "สุดสัปดาห์ที่แล้วทำอะไร", "s": "Last weekend, I ... . It was ... ."}, {"k": "s", "t": ["PAS"], "en": "Tell us about the best birthday you ever had.", "th": "เล่าวันเกิดที่ดีที่สุด", "s": "On my ... birthday, I ... . I felt ... ."}, {"k": "s", "t": ["PAS"], "en": "Tell a funny thing that happened at school.", "th": "เล่าเรื่องตลกที่เกิดที่โรงเรียน", "s": "One day, ... . Everyone ... ."}, {"k": "q", "t": ["PAS"], "en": "What was your favorite cartoon when you were little?", "th": "ตอนเด็กชอบการ์ตูนเรื่องอะไร", "s": "When I was little, I liked ... because ... ."}, {"k": "s", "t": ["PAS"], "en": "You found a mysterious box yesterday. What happened next?", "th": "เมื่อวานเจอกล่องปริศนา แล้วเกิดอะไรขึ้น", "s": "Yesterday, I found a box. I opened it and ... ."}, {"k": "s", "t": ["PAS"], "en": "Tell about a trip you remember well.", "th": "เล่าการเดินทางที่จำได้ดี", "s": "Last ..., I went to ... . I saw ... ."}, {"k": "m", "t": ["PAS"], "en": "Make 3 questions to ask a friend about yesterday.", "th": "แต่งคำถาม 3 ข้อถามเพื่อนเรื่องเมื่อวาน", "s": "Did you ...? Where did you ...? What did you ...?"}, {"k": "s", "t": ["PAC", "PAS"], "en": "What were you doing at 8 o'clock last night?", "th": "สองทุ่มเมื่อคืนกำลังทำอะไรอยู่", "s": "At 8 o'clock, I was ...ing when ... ."}, {"k": "s", "t": ["PAC", "PAS"], "en": "A strange noise! What were you doing when you heard it?", "th": "ได้ยินเสียงแปลก ตอนนั้นกำลังทำอะไร", "s": "I was ...ing when I heard ... ."}, {"k": "m", "t": ["PAC"], "en": "The lights went out. Say what 3 people were doing.", "th": "ไฟดับ บอกว่า 3 คนกำลังทำอะไรอยู่", "s": "My mom was ...ing while my dad was ...ing."}, {"k": "q", "t": ["FW"], "en": "What will the world look like in 50 years?", "th": "อีก 50 ปีโลกจะเป็นอย่างไร", "s": "In 50 years, people will ... . There will be ... ."}, {"k": "q", "t": ["FW"], "en": "If a new student comes to class, how will you help?", "th": "ถ้ามีนักเรียนใหม่ จะช่วยเขาอย่างไร", "s": "I will ... . I will also ... ."}, {"k": "m", "t": ["FW"], "en": "Be a fortune teller. Tell your friend's future in 3 sentences.", "th": "เป็นหมอดู ทำนายอนาคตเพื่อน 3 ประโยค", "s": "You will ... . You won't ... ."}, {"k": "q", "t": ["GT"], "en": "What are you going to do on your next holiday?", "th": "ปิดเทอมหน้าจะไปทำอะไร", "s": "I am going to ... . I am going to visit ... ."}, {"k": "s", "t": ["GT"], "en": "Plan a class party. What are you going to prepare?", "th": "วางแผนปาร์ตี้ห้องเรียน จะเตรียมอะไร", "s": "We are going to ... . I am going to bring ... ."}, {"k": "q", "t": ["GT", "FW"], "en": "What are you going to be when you grow up?", "th": "โตขึ้นอยากเป็นอะไร", "s": "I am going to be a ... . I will ... ."}, {"k": "q", "t": ["PP"], "en": "What places have you visited? Which one do you like most?", "th": "เคยไปที่ไหนมาบ้าง ชอบที่ไหนที่สุด", "s": "I have been to ... . I like ... most."}, {"k": "m", "t": ["PP", "PAS"], "en": "Ask a friend: \"Have you ever...?\" Then ask one more question.", "th": "ถามเพื่อนว่า เคย...ไหม แล้วถามต่ออีกข้อ", "s": "Have you ever ...? When did you ...?"}, {"k": "q", "t": ["PP"], "en": "What is something new you have learned this year?", "th": "ปีนี้ได้เรียนรู้อะไรใหม่", "s": "I have learned to ... . I have also ... ."}, {"k": "s", "t": ["PP", "PS"], "en": "How long have you had your favorite thing? Tell us about it.", "th": "ของรักของหวง มีมานานแค่ไหน เล่าให้ฟัง", "s": "I have had my ... for ... . It is ... ."}, {"k": "q", "t": ["CAN"], "en": "What can you do well? What can't you do yet?", "th": "ทำอะไรได้ดี อะไรยังทำไม่ได้", "s": "I can ... , but I can't ... yet."}, {"k": "q", "t": ["CAN", "FW"], "en": "If you have one superpower, what will you do?", "th": "ถ้ามีพลังวิเศษหนึ่งอย่าง จะทำอะไร", "s": "If I have ..., I will ... . I can ... ."}, {"k": "m", "t": ["SH"], "en": "Give 3 pieces of advice to a friend who always wakes up late.", "th": "แนะนำเพื่อนที่ตื่นสายประจำ 3 ข้อ", "s": "You should ... . You shouldn't ... ."}, {"k": "q", "t": ["SH"], "en": "What should we do to keep our school clean?", "th": "ควรทำอย่างไรให้โรงเรียนสะอาด", "s": "We should ... because ... ."}, {"k": "m", "t": ["CMP"], "en": "Compare a cat and a dog. Which is better for you?", "th": "เปรียบเทียบแมวกับหมา", "s": "A dog is ...er than a cat. A cat is more ... ."}, {"k": "m", "t": ["CMP"], "en": "Talk about the tallest, the funniest, or the best thing you know.", "th": "พูดถึงสิ่งที่สูงที่สุด ตลกที่สุด หรือดีที่สุด", "s": "The ...est ... I know is ... ."}, {"k": "m", "t": ["IMP"], "en": "Teach us how to make your favorite snack.", "th": "สอนวิธีทำของว่างที่ชอบ", "s": "First, ... . Next, ... . Finally, ... ."}, {"k": "m", "t": ["IMP"], "en": "Give directions from our classroom to the canteen.", "th": "บอกทางจากห้องเรียนไปโรงอาหาร", "s": "Go ... . Turn left/right at ... ."}, {"k": "m", "t": ["TIS"], "en": "Describe your dream house: what is in it?", "th": "บรรยายบ้านในฝันว่ามีอะไรบ้าง", "s": "There is a ... . There are some ... ."}, {"k": "s", "t": ["FW", "CAN"], "en": "You are lost on a block island. How will you survive?", "th": "ติดเกาะบล็อก จะเอาตัวรอดอย่างไร", "s": "First, I will ... . I can use ... to ... ."}, {"k": "s", "t": ["PAS", "PP"], "en": "Tell about a time you helped someone, or someone helped you.", "th": "เล่าตอนที่เธอช่วยคนอื่นหรือมีคนช่วยเธอ", "s": "One time, ... . Since then, I have ... ."}];
 const TN={PS:["Present Simple","S + V1 (s/es) | don't / doesn't + V1 | Do / Does + S + V1?"],
@@ -103,77 +149,107 @@ IMP:["Imperative","V1 + ... | Don't + V1 | First, Next, Then, Finally"],
 TIS:["There is / There are","There is + a/an + นามเอกพจน์ | There are + นามพหูพจน์"]};
 const KN={q:"ตอบคำถาม",s:"เล่าเรื่อง",m:"สร้างประโยค"};
 const BONUS=["Use “because” one time. (ใช้ because)","Use “but” one time. (ใช้ but)","Add 2 adjectives. (เติมคำคุณศัพท์ 2 คำ)","Add a time word or phrase. (เติมคำบอกเวลา)","Say one negative sentence. (มีประโยคปฏิเสธ 1 ประโยค)","A friend asks you one question. Answer it. (ตอบคำถามเพื่อน 1 ข้อ)","Use a place with in / on / at. (บอกสถานที่)","Link ideas with “and then”. (เชื่อมด้วย and then)"];
-const COL=["#5cad3a","#ffd23f","#4aa8e0","#e8552d","#a57ad6","#c9cbd1","#f08fb4","#c08a55"];
+const PAL={block:["#5cad3a","#ffd23f","#4aa8e0","#e8552d","#a57ad6","#c9cbd1","#f08fb4","#c08a55"],
+sunset:["#ff6b6b","#ffd166","#f78fb3","#9b5de5","#ff9f68","#ffe1a8","#c77dff","#ef476f"],
+ocean:["#2ec4b6","#ffd166","#4cc9f0","#4361ee","#90e0ef","#ff9f1c","#80ed99","#cdb4db"],
+night:["#7c5cff","#ffd23f","#33d6a6","#ff5d8f","#4ac1ff","#ff9f43","#b8f2e6","#c3a6ff"]};
+const DF="'Fredoka','Noto Sans Thai',system-ui,sans-serif";
 const $=id=>document.getElementById(id),cv=$("wheel"),g=cv.getContext("2d");
-let used=new Set(),rot=0,busy=false,cur=null,hard=false,snd=true,total=60,remain=60,timer=null,stars=0,ac;
-try{const s=JSON.parse(localStorage.getItem("gbw"))||{};used=new Set(s.used||[]);stars=s.stars||0}catch(e){}
-const save=()=>{try{localStorage.setItem("gbw",JSON.stringify({used:[...used],stars}))}catch(e){}};
+const reduced=matchMedia("(prefers-reduced-motion:reduce)").matches;
+let used=new Set(),rot=0,busy=false,stale=false,win=-1,cur=null,hard=false,snd=true,total=60,remain=60,timer=null,stars=0,ac,th="block",big=false,shown=[],bonusText="";
+try{const s=JSON.parse(localStorage.getItem("gbw"))||{};used=new Set(s.used||[]);stars=s.stars||0;if(PAL[s.th])th=s.th;big=!!s.big}catch(e){}
+const save=()=>{try{localStorage.setItem("gbw",JSON.stringify({used:[...used],stars,th,big}))}catch(e){}};
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
 const filtered=()=>Q.map((q,i)=>i).filter(i=>(!$("tense").value||Q[i].t.includes($("tense").value))&&(!$("kind").value||Q[i].k===$("kind").value));
 const pool=()=>filtered().filter(i=>!used.has(i));
-function beep(f,d=.05){if(!snd)return;try{ac=ac||new AudioContext();const o=ac.createOscillator(),v=ac.createGain();o.type="square";o.frequency.value=f;v.gain.setValueAtTime(.06,ac.currentTime);v.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(v).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
-let shown=[];
+function beep(f,d=.05){if(!snd)return;try{ac=ac||new AudioContext();const o=ac.createOscillator(),v=ac.createGain();o.type="triangle";o.frequency.value=f;v.gain.setValueAtTime(.08,ac.currentTime);v.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);o.connect(v).connect(ac.destination);o.start();o.stop(ac.currentTime+d)}catch(e){}}
+/* confetti */
+const fx=$("fx"),fc=fx.getContext("2d");let ps=[],raf=0;
+const fit=()=>{fx.width=innerWidth;fx.height=innerHeight};addEventListener("resize",fit);fit();
+function burst(x,y,n=100){if(reduced)return;const p=PAL[th];for(let i=0;i<n;i++)ps.push({x,y,vx:(Math.random()-.5)*18,vy:-Math.random()*17-4,w:7+Math.random()*7,h:4+Math.random()*6,r:Math.random()*6,vr:(Math.random()-.5)*.4,c:p[i%p.length],life:0});if(!raf)raf=requestAnimationFrame(fxStep)}
+function fxStep(){fc.clearRect(0,0,fx.width,fx.height);ps=ps.filter(p=>p.life<110&&p.y<fx.height+30);
+ ps.forEach(p=>{p.vy+=.45;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;p.life++;fc.save();fc.translate(p.x,p.y);fc.rotate(p.r);fc.globalAlpha=Math.min(1,(110-p.life)/30);fc.fillStyle=p.c;fc.fillRect(-p.w/2,-p.h/2,p.w,p.h);fc.restore()});
+ raf=ps.length?requestAnimationFrame(fxStep):0;if(!raf)fc.clearRect(0,0,fx.width,fx.height)}
+const burstAt=el=>{const r=el.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2)};
+/* wheel */
 function draw(){
- const c=520,R=490,n=shown.length;g.clearRect(0,0,1040,1040);
- g.save();g.translate(c,c);g.rotate(rot);
- const a=2*Math.PI/Math.max(n,1);
- shown.forEach((id,j)=>{const s=-Math.PI/2+j*a;g.beginPath();g.moveTo(0,0);g.arc(0,0,R,s,s+a);g.closePath();
-  g.fillStyle=COL[(j%COL.length+(n%COL.length===1&&j===n-1?3:0))%COL.length];g.fill();g.lineWidth=4;g.strokeStyle="#1d1b22";g.stroke();
-  g.save();g.rotate(s+a/2);g.fillStyle="#1d1b22";g.font=`700 ${n>30?36:48}px 'Pixelify Sans',monospace`;g.textAlign="right";g.textBaseline="middle";g.fillText(id+1,R-62,0);g.restore()});
- for(let i=0;i<40;i++){const t=i*Math.PI/20;g.save();g.rotate(t);g.fillStyle=i%2?"#8a5a35":"#6e4628";g.fillRect(R-13,-17,34,34);g.lineWidth=4;g.strokeRect(R-13,-17,34,34);g.restore()}
+ const C=520,R=470,n=shown.length,pal=PAL[th],edge=css("--edge")||"#1d1b22",acc=css("--acc"),acc2=css("--acc2"),a=2*Math.PI/Math.max(n,1);
+ g.clearRect(0,0,1040,1040);
+ g.beginPath();g.arc(C,C,R+44,0,7);g.fillStyle=css("--rim");g.fill();g.lineWidth=6;g.strokeStyle=edge;g.stroke();
+ const fl=Math.floor(Math.abs(rot)*4)&1;
+ for(let i=0;i<40;i++){const t=i*Math.PI/20;g.beginPath();g.arc(C+Math.cos(t)*(R+22),C+Math.sin(t)*(R+22),9,0,7);g.fillStyle=(i+fl)%2?acc2:"#fff";g.fill();g.lineWidth=2.5;g.strokeStyle=edge;g.stroke()}
+ g.save();g.translate(C,C);g.rotate(rot);
+ if(!n){g.beginPath();g.arc(0,0,R,0,7);g.fillStyle="#cfd2da";g.fill();g.lineWidth=6;g.strokeStyle=edge;g.stroke()}
+ shown.forEach((id,j)=>{const s=-Math.PI/2+j*a;let k=j%pal.length;if(j===n-1&&k===0&&n>1)k=3;
+  g.beginPath();g.moveTo(0,0);g.arc(0,0,R,s,s+a);g.closePath();g.fillStyle=pal[k];g.fill();g.lineWidth=3;g.strokeStyle=edge;g.stroke();
+  if(j===win){g.fillStyle="rgba(255,255,255,.5)";g.fill();g.lineWidth=9;g.strokeStyle="#fff";g.stroke()}});
+ const gr=g.createRadialGradient(0,0,R*.3,0,0,R);gr.addColorStop(0,"rgba(255,255,255,.12)");gr.addColorStop(1,"rgba(0,0,0,.2)");
+ g.beginPath();g.arc(0,0,R,0,7);g.fillStyle=gr;g.fill();g.lineWidth=7;g.strokeStyle=edge;g.stroke();
  g.restore();
- // centre cube
- g.fillStyle="#8a5a35";g.fillRect(c-90,c-90,180,180);g.fillStyle="#5cad3a";g.fillRect(c-90,c-90,180,60);
- for(let x=0;x<6;x++)if(x%2)g.fillRect(c-90+x*30,c-30,30,30);
- g.lineWidth=10;g.strokeStyle="#1d1b22";g.strokeRect(c-90,c-90,180,180);
- g.fillStyle="#fff";g.font="700 90px 'Pixelify Sans',monospace";g.textAlign="center";g.textBaseline="middle";g.fillText("?",c,c+22);
+ if(n){const Rb=R-60,w=2*Math.PI*Rb/n,r=Math.min(42,w*.43),fs=Math.round(r*1.12);
+  shown.forEach((id,j)=>{const ang=rot-Math.PI/2+(j+.5)*a,x=C+Math.cos(ang)*Rb,y=C+Math.sin(ang)*Rb,wn=j===win,k=wn?1.25:1;
+   g.beginPath();g.arc(x,y,r*k,0,7);g.fillStyle="#fff";g.fill();g.lineWidth=3;g.strokeStyle=edge;g.stroke();
+   g.fillStyle="#1d1b22";g.font=`700 ${Math.round(fs*k)}px ${DF}`;g.textAlign="center";g.textBaseline="middle";g.fillText(String(id+1),x,y+fs*.06)})}
+ const hg=g.createRadialGradient(C-30,C-30,10,C,C,100);hg.addColorStop(0,acc2);hg.addColorStop(1,acc);
+ g.beginPath();g.arc(C,C,100,0,7);g.fillStyle=edge;g.fill();
+ g.beginPath();g.arc(C,C,90,0,7);g.fillStyle=hg;g.fill();g.lineWidth=8;g.strokeStyle="#fff";g.stroke();
+ const hub=win>=0?String(shown[win]+1):"?";g.font=`700 ${hub.length>1?78:92}px ${DF}`;g.textAlign="center";g.textBaseline="middle";
+ g.lineWidth=10;g.lineJoin="round";g.strokeStyle=edge;g.strokeText(hub,C,C+6);g.fillStyle="#fff";g.fillText(hub,C,C+6);
 }
-function refresh(){shown=pool();rot=0;draw();const f=filtered().length;
- $("left").textContent=shown.length?`เหลือ ${shown.length} จาก ${f} หัวข้อ`:f?"ครบทุกหัวข้อแล้ว กดเริ่มรอบใหม่":"ไม่มีหัวข้อที่ตรง ลองเปลี่ยนตัวกรอง";
- $("spin").disabled=!shown.length;}
+function leftText(){const f=filtered().length,l=pool().length;$("left").textContent=f?(l?`เหลือ ${l} จาก ${f} หัวข้อ`:"ครบทุกหัวข้อแล้ว กดเริ่มรอบใหม่"):"ไม่มีหัวข้อที่ตรง ลองเปลี่ยนตัวกรอง";$("spin").disabled=!l}
+function refresh(){shown=pool();rot=0;win=-1;stale=false;draw();leftText()}
+function markList(){document.querySelectorAll("#list li").forEach((li,i)=>li.classList.toggle("done",used.has(i)));$("cnt").textContent=used.size}
 function goal(){$("goal").textContent=hard?"Hero: พูดหรือเขียนอย่างน้อย 6 ประโยค และทำภารกิจโบนัส":"Easy: พูดหรือเขียนอย่างน้อย 3 ประโยค"}
 function toggle(btn,box,on){$(box).hidden=!on;$(btn).setAttribute("aria-pressed",on)}
-function setTime(s){clearInterval(timer);timer=null;total=remain=s;tick();$("go").textContent="เริ่มจับเวลา"}
-function tick(){$("clock").textContent=`${Math.floor(remain/60)}:${String(remain%60).padStart(2,"0")}`;$("clock").classList.toggle("end",remain<=10);$("xp").style.width=100*remain/total+"%"}
-function bonus(){let t;do t=BONUS[Math.random()*BONUS.length|0];while($("bonus").dataset.t===t);$("bonus").dataset.t=t;$("bonus").innerHTML="<b>BONUS</b><p>"+t+"</p>";$("bonus").hidden=false}
+function stopTimer(){clearInterval(timer);timer=null}
+function setTime(s){stopTimer();total=remain=s;tick();$("go").textContent="เริ่มจับเวลา"}
+function tick(){$("clock").textContent=`${Math.floor(remain/60)}:${String(remain%60).padStart(2,"0")}`;const e=remain<=10&&remain>0;$("clock").classList.toggle("end",e);$("xpb").classList.toggle("end",e);$("xp").style.width=100*remain/total+"%"}
+function newBonus(){let t;do t=BONUS[Math.random()*BONUS.length|0];while(t===bonusText);bonusText=t;$("bt").textContent=t}
 function show(i){cur=i;const q=Q[i];
  $("tags").innerHTML=`<span class="tag">#${i+1}</span><span class="tag">${KN[q.k]}</span>`+q.t.map(t=>`<span class="tag hint">ใบ้: ${TN[t][0]}</span>`).join("");
  $("en").textContent=q.en;$("th").textContent=q.th;
  $("struct").innerHTML=q.t.map(t=>`<b>${TN[t][0]}</b><p>${TN[t][1].split(" | ").join("<br>")}</p>`).join("");
  $("starter").innerHTML="<b>Sentence starter</b><p></p>";$("starter").lastChild.textContent=q.s;
- toggle("bStruct","struct",false);toggle("bStart","starter",!hard);$("bonus").hidden=true;if(hard)bonus();
+ newBonus();toggle("bStruct","struct",false);toggle("bStart","starter",!hard);toggle("bBonus","bonus",hard);
  $("quest").hidden=false;goal();setTime(total)}
-$("spin").onclick=cv.onclick=()=>{
- if(busy||!shown.length)return;busy=true;$("spin").disabled=true;clearInterval(timer);timer=null;
- const n=shown.length,j=Math.random()*n|0,a=2*Math.PI/n,id=shown[j];
- const end=6*2*Math.PI-(j+.2+Math.random()*.6)*a,start=rot=0,dur=matchMedia("(prefers-reduced-motion:reduce)").matches?300:4200;
+function spin(){
+ if(busy)return;if(stale)refresh();if(!shown.length)return;
+ busy=true;$("spin").disabled=true;stopTimer();
+ const n=shown.length,j=Math.random()*n|0,a=2*Math.PI/n,id=shown[j],end=12*Math.PI-(j+.2+Math.random()*.6)*a,dur=reduced?400:4200;
  let t0=null,last=0;
- const step=ts=>{t0=t0??ts;const p=Math.min((ts-t0)/dur,1);rot=start+end*(1-Math.pow(1-p,4));const k=Math.floor(rot/(Math.PI/10));if(k!==last){last=k;beep(520)}draw();
+ const step=ts=>{t0=t0??ts;const p=Math.min((ts-t0)/dur,1);rot=end*(1-Math.pow(1-p,4));const k=Math.floor(rot/a);if(k!==last){last=k;beep(560,.04)}draw();
   if(p<1)return requestAnimationFrame(step);
-  busy=false;used.add(id);save();show(id);[523,659,784,1047].forEach((f,i)=>setTimeout(()=>beep(f,.15),i*100));
-  const f=filtered().length,l=pool().length;$("left").textContent=`ได้หัวข้อที่ ${id+1} · เหลือ ${l} จาก ${f}`;
-  $("spin").disabled=false;
-  // wheel keeps showing the result until the next spin
-  $("spin").dataset.stale="1";
+  busy=false;win=j;stale=true;used.add(id);save();markList();show(id);draw();leftText();
+  [523,659,784,1047].forEach((f,i)=>setTimeout(()=>beep(f,.16),i*100));burstAt(cv);
   if(innerWidth<821)$("en").scrollIntoView({behavior:"smooth",block:"center"})};
- if($("spin").dataset.stale){delete $("spin").dataset.stale;busy=false;refresh();if(!shown.length)return;return $("spin").onclick()}
- requestAnimationFrame(step)};
-$("reset").onclick=()=>{if(busy)return;used.clear();save();delete $("spin").dataset.stale;refresh()};
+ requestAnimationFrame(step)}
+$("spin").onclick=cv.onclick=spin;
+$("reset").onclick=()=>{if(busy)return;used.clear();save();markList();refresh()};
 $("tense").innerHTML='<option value="">ทุก tense</option>'+Object.entries(TN).map(([k,v])=>`<option value="${k}">${v[0]}</option>`).join("");
-$("tense").onchange=$("kind").onchange=()=>{if(busy)return;delete $("spin").dataset.stale;refresh()};
-const level=h=>{hard=h;$("hard").setAttribute("aria-pressed",h);$("easy").setAttribute("aria-pressed",!h);if(cur!==null){goal();toggle("bStart","starter",!h);if(h)bonus();else $("bonus").hidden=true}};
+$("tense").onchange=$("kind").onchange=()=>{if(!busy)refresh()};
+const level=h=>{hard=h;$("hard").setAttribute("aria-pressed",h);$("easy").setAttribute("aria-pressed",!h);if(cur!==null){goal();toggle("bStart","starter",!h);toggle("bBonus","bonus",h)}};
 $("easy").onclick=()=>level(false);$("hard").onclick=()=>level(true);
-$("sound").onclick=()=>{snd=!snd;$("sound").setAttribute("aria-pressed",snd)};
+$("sound").onclick=()=>{snd=!snd;$("sound").setAttribute("aria-pressed",snd);$("sound").textContent="เสียง: "+(snd?"เปิด":"ปิด")};
 $("bStruct").onclick=()=>toggle("bStruct","struct",$("struct").hidden);
 $("bStart").onclick=()=>toggle("bStart","starter",$("starter").hidden);
-$("bBonus").onclick=bonus;
+$("bBonus").onclick=()=>toggle("bBonus","bonus",$("bonus").hidden);
+$("bRe").onclick=newBonus;
 document.querySelectorAll("[data-sec]").forEach(b=>b.onclick=()=>setTime(+b.dataset.sec));
-$("go").onclick=()=>{if(timer){clearInterval(timer);timer=null;$("go").textContent="จับเวลาต่อ";return}
+$("go").onclick=()=>{if(timer){stopTimer();$("go").textContent="จับเวลาต่อ";return}
  if(!remain)remain=total;tick();$("go").textContent="หยุดชั่วคราว";
- timer=setInterval(()=>{remain--;tick();if(remain<=0){clearInterval(timer);timer=null;$("go").textContent="เริ่มใหม่";[880,660,440].forEach((f,i)=>setTimeout(()=>beep(f,.3),i*250))}},1000)};
+ timer=setInterval(()=>{remain--;tick();if(remain<=0){stopTimer();$("go").textContent="เริ่มใหม่";[880,660,440].forEach((f,i)=>setTimeout(()=>beep(f,.3),i*250));burstAt($("clock"))}},1000)};
 const st=()=>$("stars").textContent="★ "+stars;st();
-$("addstar").onclick=()=>{stars++;st();save();beep(988,.12)};
-Q.forEach((q,i)=>{const li=document.createElement("li"),b=document.createElement("button");b.textContent=`${q.en} (${q.t.map(t=>TN[t][0]).join(", ")})`;b.onclick=()=>{if(busy)return;show(i);$("en").scrollIntoView({block:"center"})};li.append(b);$("list").append(li)});
-refresh();document.fonts&&document.fonts.ready.then(draw);
+$("addstar").onclick=()=>{stars++;st();save();beep(988,.12);burstAt($("addstar"))};
+/* look and feel */
+function applyTheme(){document.documentElement.setAttribute("data-th",th);document.querySelectorAll(".sw").forEach(b=>b.setAttribute("aria-pressed",b.dataset.th===th));draw()}
+document.querySelectorAll(".sw").forEach(b=>b.onclick=()=>{th=b.dataset.th;save();applyTheme();beep(700,.08)});
+function applyBig(){document.body.classList.toggle("big",big);$("big").setAttribute("aria-pressed",big)}
+$("big").onclick=()=>{big=!big;save();applyBig()};
+if(document.documentElement.requestFullscreen){$("full").onclick=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}}}else $("full").hidden=true;
+Q.forEach((q,i)=>{const li=document.createElement("li"),b=document.createElement("button");b.textContent=`${q.en} (${q.t.map(t=>TN[t][0]).join(", ")})`;
+ b.onclick=()=>{if(busy)return;used.add(i);save();markList();stale=true;show(i);leftText();$("en").scrollIntoView({block:"center"})};li.append(b);$("list").append(li)});
+applyBig();markList();refresh();applyTheme();
+Promise.all([document.fonts.load("700 30px Fredoka"),document.fonts.load("600 30px Fredoka")]).then(draw).catch(()=>{});
 </script>
 
 </body></html>
